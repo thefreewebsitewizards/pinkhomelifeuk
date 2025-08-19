@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results - Shimmering Design Studio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="components/nav.css">
+    <link rel="stylesheet" href="components/footer.css">
+    <link rel="stylesheet" href="components/modal.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Placeholder -->
+    <div id="nav-placeholder"></div>
+
+    <!-- Search Results Section -->
+    <section class="search-results-section">
+        <div class="products-sparkles"></div>
+        <div class="container">
+            <!-- Search Header -->
+            <div class="search-header">
+                <h1 class="search-title">Search Results</h1>
+                <div class="search-bar-container">
+                    <input type="text" placeholder="Search for products..." class="main-search-input" id="main-search">
+                    <button class="search-btn" id="search-button">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="search-info">
+                    <span id="results-count">0 results found</span>
+                    <span id="search-query"></span>
+                </div>
+            </div>
+
+            <!-- Filters and Sorting -->
+            <div class="search-controls">
+                <div class="filters-section">
+                    <div class="filters-header">
+                        <h3>Filters</h3>
+                        <button class="clear-filters-btn" id="clear-filters">Clear Filters</button>
+                    </div>
+                    <div class="filters-container">
+                        <div class="filter-group">
+                            <label>Category:</label>
+                            <select id="category-filter">
+                                <option value="all">All Categories</option>
+                                <option value="summer">Summer Collection</option>
+                                <option value="fairytale">Taylor Fairytale Collection</option>
+                                <option value="featured">Featured Products</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Price Range:</label>
+                            <select id="price-filter">
+                                <option value="all">All Prices</option>
+                                <option value="0-10">£0 - £10</option>
+                                <option value="10-20">£10 - £20</option>
+                                <option value="20-30">£20 - £30</option>
+                                <option value="30+">£30+</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Size:</label>
+                            <select id="size-filter">
+                                <option value="all">All Sizes</option>
+                                <option value="S">Small (S)</option>
+                                <option value="M">Medium (M)</option>
+                                <option value="L">Large (L)</option>
+                                <option value="XL">Extra Large (XL)</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="sort-select">Sort by:</label>
+                            <select id="sort-select">
+                                <option value="relevance">Relevance</option>
+                                <option value="name-asc">Name (A-Z)</option>
+                                <option value="name-desc">Name (Z-A)</option>
+                                <option value="price-asc">Price (Low to High)</option>
+                                <option value="price-desc">Price (High to Low)</option>
+                                <option value="newest">Newest First</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Grid -->
+            <div class="search-results-grid" id="results-grid">
+                <!-- Results will be populated by JavaScript -->
+            </div>
+
+            <!-- No Results Message -->
+            <div class="no-results" id="no-results" style="display: none;">
+                <i class="fas fa-search"></i>
+                <h3>No products found</h3>
+                <p>Try adjusting your search terms or filters to find what you're looking for.</p>
+                <button class="btn btn-primary" onclick="clearAllFilters()">Clear All Filters</button>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination-container" id="pagination-container">
+                <div class="pagination">
+                    <button class="pagination-btn prev-btn" id="prev-page" disabled>
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </button>
+                    <div class="page-numbers" id="page-numbers">
+                        <!-- Page numbers will be populated by JavaScript -->
+                    </div>
+                    <button class="pagination-btn next-btn" id="next-page">
+                        Next <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="pagination-info">
+                    <span id="pagination-info">Showing 1-12 of 24 results</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Component Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Pre-Add-to-Cart Review Modal removed: now handled via pre-add-to-cart.html -->
+    <!-- Shopping Cart Modal removed: now handled via cart.html -->
+    <script src="components/nav.js"></script>
+    <script src="components/cart_page.js"></script>
+    <script src="script.js?v=1"></script>
+    <script src="search.js"></script>
+</body>
+</html>

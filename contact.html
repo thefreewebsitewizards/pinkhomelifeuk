@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Shimmering Design Studio</title>
+    <meta name="description" content="Contact Shimmering Design Studio for inquiries about orders, products, and support.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="components/nav.css">
+    <link rel="stylesheet" href="components/footer.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .contact-page { min-height: 100vh; padding: 120px 0 40px; background: linear-gradient(135deg, #f8f4ff 0%, #ffe8f5 100%); }
+        .contact-container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        .contact-header { text-align: center; margin-bottom: 40px; }
+        .contact-title { font-size: 2.5rem; color: #333; margin-bottom: 10px; font-weight: 600; }
+        .contact-subtitle { color: #666; font-size: 1.1rem; max-width: 650px; margin: 0 auto; }
+        .contact-unified { display: flex; justify-content: center; }
+        .contact-card { background: white; border-radius: 16px; padding: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .contact-card h3 { margin-bottom: 15px; }
+        .contact-form .form-group { margin-bottom: 15px; }
+        .contact-form label { display: block; margin-bottom: 6px; font-weight: 600; }
+        .contact-form input, .contact-form textarea { width: 100%; padding: 12px 14px; border: 1px solid #ddd; border-radius: 10px; font-size: 1rem; }
+        .contact-form textarea { min-height: 140px; resize: vertical; }
+        .contact-form button { margin-top: 10px; padding: 12px 18px; background: linear-gradient(90deg, #ff69b4, #9d4edd); color: #fff; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; transition: transform 0.2s ease; }
+        .contact-form button:hover { transform: translateY(-2px); }
+        .contact-info-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f0f0f0; }
+        .contact-info-item i { color: #ff69b4; margin-top: 3px; }
+        .contact-info-item:last-child { border-bottom: none; }
+        .contact-unified .contact-card { max-width: 600px; width: 100%; }
+    </style>
+</head>
+<body>
+    <div id="nav-placeholder"></div>
+
+    <main class="contact-page">
+        <div class="contact-sparkles"></div>
+        <div class="contact-container">
+            <div class="contact-header">
+                <h1 class="contact-title">Contact Us</h1>
+            </div>
+            <div class="contact-unified">
+                <div class="contact-card">
+                    <p style="margin-bottom: 25px; color: #666; line-height: 1.6; text-align: center;">Ready to make your order or have questions? We'd love to hear from you!</p>
+                    
+                    <div style="text-align: center; margin-bottom: 30px;">
+                        <a href="mailto:pinkhomelifeuk@gmail.com" 
+                           style="display: inline-block; padding: 14px 24px; background: linear-gradient(90deg, #ff69b4, #9d4edd); color: white; text-decoration: none; border-radius: 10px; font-weight: 600; transition: transform 0.2s ease;"
+                           onmouseover="this.style.transform='translateY(-2px)'"
+                           onmouseout="this.style.transform='translateY(0)'">
+                            <i class="fas fa-envelope" style="margin-right: 8px;"></i>
+                            Email Us: pinkhomelifeuk@gmail.com
+                        </a>
+                    </div>
+                    
+                    <h4 style="margin-bottom: 15px; color: #333;">Contact Information</h4>
+                    <div class="contact-info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <strong>Phone</strong>
+                            <div>+44 20 1234 5678</div>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-location-dot"></i>
+                        <div>
+                            <strong>Address</strong>
+                            <div>123 Sparkle Street, London, UK</div>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>Hours</strong>
+                            <div>Mon - Fri: 9:00 AM - 5:00 PM</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="components/cart_page.js"></script>
+    <script src="components/nav.js"></script>
+    <script src="script.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Care - Shimmering Design Studio</title>
+    <meta name="description" content="Customer Care - Size guides, shipping information, returns policy, and FAQ. Get help with your Taylor Swift inspired apparel from Shimmering Design Studio.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="components/nav.css">
+    <link rel="stylesheet" href="components/footer.css">
+    <!-- modal.css no longer needed; related styles consolidated in styles.css -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .customer-care-page {
+            min-height: 100vh;
+            padding: 120px 0 40px;
+            background: linear-gradient(135deg, #f8f4ff 0%, #ffe8f5 100%);
+        }
+        
+        .customer-care-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .customer-care-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .customer-care-title {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .customer-care-subtitle {
+            color: #666;
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .care-sections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        /* Desktop 2x2 Grid Layout */
+        @media (min-width: 1024px) {
+            .care-sections-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(2, auto);
+                max-width: 800px;
+                margin: 0 auto 50px;
+                gap: 25px;
+            }
+        }
+        
+        /* Tablet responsive adjustments */
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .care-sections-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+        }
+        
+        /* Mobile adjustments */
+        @media (max-width: 767px) {
+            .care-sections-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .care-section-card {
+                padding: 25px;
+            }
+        }
+        
+        .care-section-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .care-section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+        
+        .care-section-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff69b4, #9d4edd);
+        }
+        
+        .section-icon {
+            font-size: 2.5rem;
+            color: #ff69b4;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .section-content {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .section-content ul {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0;
+        }
+        
+        .section-content li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .section-content li:before {
+            content: '✨';
+            position: absolute;
+            left: 0;
+            top: 8px;
+        }
+        
+        .section-content li:last-child {
+            border-bottom: none;
+        }
+        
+        .contact-section {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .contact-title {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .contact-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .contact-item {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            transition: background 0.3s ease;
+        }
+        
+        .contact-item:hover {
+            background: #ff69b4;
+            color: white;
+        }
+        
+        .contact-item i {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .contact-item:hover i {
+            color: white;
+        }
+        
+        .contact-item h4 {
+            margin: 10px 0 5px;
+            font-weight: 600;
+        }
+        
+        .faq-section {
+            margin-top: 40px;
+        }
+        
+        .faq-item {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #333;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            background: #f8f9fa;
+        }
+        
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 0 20px 20px;
+            max-height: 300px;
+        }
+        
+        .size-chart {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+        
+        .size-chart table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .size-chart th,
+        .size-chart td {
+            padding: 12px 15px;
+            text-align: center;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .size-chart th {
+            background: #ff69b4;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .size-chart tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .policy-highlight {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .policy-highlight strong {
+            color: #856404;
+        }
+        
+        @media (max-width: 768px) {
+            .customer-care-page {
+                padding: 100px 0 40px;
+            }
+            
+            .customer-care-title {
+                font-size: 2rem;
+            }
+            
+            .care-sections-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .care-section-card {
+                padding: 20px;
+            }
+            
+            .contact-section {
+                padding: 25px;
+            }
+            
+            .contact-info-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Placeholder -->
+    <div id="nav-placeholder"></div>
+
+    <!-- Customer Care Page Content -->
+    <main class="customer-care-page">
+        <div class="customer-care-container">
+            <div class="customer-care-header">
+                <h1 class="customer-care-title">
+                    <i class="fas fa-heart"></i>
+                    Customer Care
+                </h1>
+                <p class="customer-care-subtitle">We're here to help you with everything you need to know about our Taylor Swift inspired apparel and your shopping experience.</p>
+            </div>
+
+            <!-- Care Sections Grid -->
+            <div class="care-sections-grid">
+                <!-- Size Guide Section -->
+                <div class="care-section-card" id="size-guide-section">
+                    <i class="fas fa-ruler section-icon"></i>
+                    <h2 class="section-title">Size Guide</h2>
+                    <div class="section-content">
+                        <p>Find your perfect fit with our comprehensive size guide. All measurements are in inches.</p>
+                        
+                        <div class="size-chart">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Size</th>
+                                        <th>Bust</th>
+                                        <th>Waist</th>
+                                        <th>Length</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>S</strong></td>
+                                        <td>34-36</td>
+                                        <td>18</td>
+                                        <td>26</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>M</strong></td>
+                                        <td>38-40</td>
+                                        <td>20</td>
+                                        <td>27</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>L</strong></td>
+                                        <td>42-44</td>
+                                        <td>22</td>
+                                        <td>28</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>XL</strong></td>
+                                        <td>46-48</td>
+                                        <td>24</td>
+                                        <td>29</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <ul>
+                            <li>Measure yourself wearing a well-fitting bra</li>
+                            <li>Use a soft measuring tape for accuracy</li>
+                            <li>If between sizes, we recommend sizing up</li>
+                            <li>All t-shirts have a relaxed, comfortable fit</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Shipping Information Section -->
+                <div class="care-section-card" id="shipping-section">
+                    <i class="fas fa-shipping-fast section-icon"></i>
+                    <h2 class="section-title">Shipping Information</h2>
+                    <div class="section-content">
+                        <p>We offer fast and reliable shipping options to get your Shimmering Design Studio apparel to you quickly.</p>
+                        
+                        <div class="policy-highlight">
+                            <strong>Free UK Shipping</strong> on orders over £25!
+                        </div>
+                        
+                        <ul>
+                            <li><strong>Standard UK Delivery:</strong> 3-5 business days (£3.99)</li>
+                            <li><strong>Express UK Delivery:</strong> 1-2 business days (£7.99)</li>
+                            <li><strong>International Shipping:</strong> 7-14 business days (varies by location)</li>
+                            <li><strong>Order Processing:</strong> 1-2 business days</li>
+                            <li><strong>Tracking:</strong> Provided for all orders via email</li>
+                            <li><strong>Packaging:</strong> Eco-friendly materials with sparkly touches</li>
+                        </ul>
+                        
+                        <p><strong>Note:</strong> Orders placed before 2 PM (GMT) Monday-Friday are processed the same day. Weekend orders are processed on the next business day.</p>
+                    </div>
+                </div>
+
+                <!-- Returns Policy Section -->
+                <div class="care-section-card" id="returns-section">
+                    <i class="fas fa-undo section-icon"></i>
+                    <h2 class="section-title">Returns & Exchanges</h2>
+                    <div class="section-content">
+                        <p>We want you to absolutely love your purchase! If you're not completely satisfied, we're here to help.</p>
+                        
+                        <div class="policy-highlight">
+                            <strong>30-Day Return Policy</strong> - Returns accepted within 30 days of delivery
+                        </div>
+                        
+                        <ul>
+                            <li><strong>Return Window:</strong> 30 days from delivery date</li>
+                            <li><strong>Condition:</strong> Items must be unworn, unwashed, and with tags</li>
+                            <li><strong>Return Shipping:</strong> Free returns within the UK</li>
+                            <li><strong>Exchanges:</strong> Available for different sizes or colors</li>
+                            <li><strong>Refund Processing:</strong> 3-5 business days after we receive your return</li>
+                            <li><strong>Original Packaging:</strong> Not required, but please pack items carefully</li>
+                        </ul>
+                        
+                        <p><strong>How to Return:</strong> Email us at pinkhomelifeuk@gmail.com with your order number and reason for return. We'll send you a prepaid return label and instructions.</p>
+                        
+                        <p><em>Sale items and personalized products are final sale and cannot be returned.</em></p>
+                    </div>
+                </div>
+
+                <!-- Product Care Section -->
+                <div class="care-section-card" id="care-section">
+                    <i class="fas fa-tshirt section-icon"></i>
+                    <h2 class="section-title">Product Care</h2>
+                    <div class="section-content">
+                        <p>Keep your Taylor Swift inspired apparel looking vibrant and feeling soft with these care instructions.</p>
+                        
+                        <ul>
+                            <li><strong>Machine Wash:</strong> Cold water (30°C max) to preserve colors</li>
+                            <li><strong>Turn Inside Out:</strong> Protects prints and graphics</li>
+                            <li><strong>Gentle Cycle:</strong> Use delicate setting to prevent stretching</li>
+                            <li><strong>No Bleach:</strong> Avoid bleach or harsh chemicals</li>
+                            <li><strong>Tumble Dry Low:</strong> Or hang dry for best results</li>
+                            <li><strong>Iron Care:</strong> Iron inside out on low heat if needed</li>
+                            <li><strong>Storage:</strong> Fold or hang in a cool, dry place</li>
+                        </ul>
+                        
+                        <div class="policy-highlight">
+                            <strong>Pro Tip:</strong> Wash similar colors together and remove promptly from the dryer to prevent wrinkles!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="faq-section" id="faq">
+                <h2 class="section-title" style="text-align: center; margin-bottom: 30px;">
+                    <i class="fas fa-question-circle" style="color: #ff69b4; margin-right: 10px;"></i>
+                    Frequently Asked Questions
+                </h2>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>What materials are your t-shirts made from?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Our t-shirts are made from high-quality 100% cotton or cotton blends, depending on the design. We prioritize soft, comfortable fabrics that hold up well to washing while maintaining vibrant colors and sharp graphics.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How long does shipping take?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>UK orders typically arrive within 3-5 business days with standard shipping, or 1-2 business days with express shipping. International orders take 7-14 business days. All orders include tracking information.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Can I cancel or modify my order?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Orders can be cancelled or modified within 2 hours of placement. After this time, orders are processed for shipping. Please contact us immediately at pinkhomelifeuk@gmail.com if you need to make changes.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Do you offer international shipping?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes! We ship worldwide. International shipping costs and delivery times vary by destination. All international orders include tracking and are shipped with reliable courier services.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Are your designs officially licensed?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Our designs are Taylor Swift inspired and created as fan art. They are not officially licensed merchandise. All designs are original creations by our team, inspired by Taylor's music, eras, and themes.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>What payment methods do you accept?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We accept all major credit cards (Visa, MasterCard, American Express), PayPal, Apple Pay, and Google Pay. All payments are processed securely through encrypted checkout.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Section -->
+            <div class="contact-section">
+                <h2 class="contact-title">Still Need Help?</h2>
+                <p>Our customer care team is here to assist you with any questions or concerns.</p>
+                
+                <div class="contact-info-grid">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <h4>Email Support</h4>
+                        <p>pinkhomelifeuk@gmail.com</p>
+                        <small>Response within 24 hours</small>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <h4>Phone Support</h4>
+                        <p>+44 123 456 7890</p>
+                        <small>Mon-Fri, 9 AM - 5 PM GMT</small>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fab fa-instagram"></i>
+                        <h4>Social Media</h4>
+                        <p>@pinkhomelifeuk</p>
+                        <small>DM us on Instagram</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Component Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <script src="components/nav.js"></script>
+    <script src="components/cart_page.js"></script>
+    <script src="components/utils.js"></script>
+    <script src="script.js"></script>
+    <script src="customer_care_page.js"></script>
+</body>
+</html>

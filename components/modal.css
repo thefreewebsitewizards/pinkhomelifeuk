@@ -1,0 +1,71 @@
+/* Modal Component Styles - Cleaned up for dedicated pages */
+/* Note: Most modal styles removed as functionality moved to dedicated pages */
+
+/* Cart Modal Styles - Removed (functionality moved to cart.html) */
+
+/* Remaining cart styles removed */
+
+/* Pre-Add-to-Cart Modal Styles - Removed (functionality moved to pre-add-to-cart.html) */
+
+/* Quick View Modal Styles - Removed (functionality moved to pre-add-to-cart.html) */
+
+/* Modal-specific styles removed - functionality moved to dedicated pages */
+
+/* Button Styles */
+.size-btn {
+    background: #f8f9fa;
+    color: #333;
+    border: 2px solid #ddd;
+    padding: 0.5rem 0.8rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    font-size: 1rem;
+    min-width: 40px;
+}
+
+.size-btn:hover {
+    background: #e9ecef;
+    border-color: #ff69b4;
+}
+
+.size-btn.selected {
+    background: linear-gradient(45deg, #ff69b4, #9d4edd) !important;
+    color: white !important;
+    border-color: #ff69b4 !important;
+    transform: scale(1.05);
+}
+
+.qty-btn {
+    background: #f8f9fa;
+    color: #333;
+    border: 2px solid #ddd;
+    padding: 0.5rem 0.7rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    min-width: 36px;
+    font-size: 1rem;
+}
+
+.qty-btn:hover {
+    background: linear-gradient(45deg, #ff69b4, #9d4edd);
+    color: white;
+    border-color: #ff69b4;
+}
+
+.quantity {
+    font-weight: 600;
+    color: #333;
+    min-width: 24px;
+    text-align: center;
+    font-size: 1rem;
+}
+
+/* Modal-specific overrides removed */
+
+/* Modal responsive design removed */
+
+/* All modal styles have been cleaned up - functionality moved to dedicated pages */
